@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}FinDash{% endblock %}</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <a href="/" class="logo">FinDash</a>
+            <div class="nav-links">
+                {% if user %}
+                    <span class="user-email">{{ user.email }}</span>
+                    {% if user.is_admin %}
+                        <a href="/admin">Admin</a>
+                    {% endif %}
+                    <a href="/dashboard">Dashboard</a>
+                    <a href="/auth/logout" class="btn-logout">Sair</a>
+                {% else %}
+                    <a href="/auth/login">Login</a>
+                    <a href="/auth/register" class="btn-primary">Cadastrar</a>
+                {% endif %}
+            </div>
+        </div>
+    </nav>
+
+    <main class="container admin-content">
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 FinDash. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard - FinDash{% endblock %}
+
+{% block content %}
+<div id="loading-overlay" class="loading-overlay">
+    <div class="spinner"></div>
+</div>
+
+<div class="dashboard-header">
+    <h1>Dashboards de Preços</h1>
+    <div class="symbol-selector">
+        <label for="symbol-select">Escolha o símbolo:</label>
+        <select id="symbol-select">
+            {% for category, items in symbols.items() %}
+            <optgroup label="{{ category }}">
+                {% for item in items %}
+                <option value="{{ item }}">{{ item }}</option>
+                {% endfor %}
+            </optgroup>
+            {% endfor %}
+        </select>
+        <button id="add-symbol-btn" class="btn-primary">Comparar</button>
+        <button id="clear-chart-btn" class="btn-secondary">Limpar Tudo</button>
+    </div>
+</div>
+
+<div id="active-symbols" class="active-symbols">
+    <!-- Símbolos serão inseridos via JS -->
+</div>
+
+<div class="chart-container">
+    <canvas id="pricesChart"></canvas>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="/static/js/dashboard.js"></script>
+{% endblock %}

@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+
+{% block title %}Admin - FinDash{% endblock %}
+
+{% block content %}
+<div class="admin-panel">
+    <h1>Painel Administrativo</h1>
+
+    <section class="admin-section">
+        <h2>Usuários Pendentes de Aprovação</h2>
+        {% if pending %}
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>E-mail</th>
+                        <th>Data de Cadastro</th>
+                        <th>Ações</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for u in pending %}
+                    <tr>
+                        <td>{{ u.email }}</td>
+                        <td>{{ u.created_at[:10] }}</td>
+                        <td class="actions">
+                            <form action="/admin/approve/{{ u.id }}" method="post" style="display:inline;">
+                                <button type="submit" class="btn-approve">Aprovar</button>
+                            </form>
+                            <form action="/admin/reject/{{ u.id }}" method="post" style="display:inline;">
+                                <button type="submit" class="btn-reject">Rejeitar</button>
+                            </form>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+        <p class="empty-msg">Não há usuários pendentes.</p>
+        {% endif %}
+    </section>
+
+    <section class="admin-section">
+        <h2>Todos os Usuários</h2>
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>E-mail</th>
+                        <th>Status</th>
+                        <th>Admin</th>
+                        <th>Cadastro</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for u in all_users %}
+                    <tr>
+                        <td>{{ u.email }}</td>
+                        <td>
+                            <span class="status-badge {{ 'approved' if u.is_approved else 'pending' }}">
+                                {{ 'Aprovado' if u.is_approved else 'Pendente' }}
+                            </span>
+                        </td>
+                        <td>{{ 'Sim' if u.is_admin else 'Não' }}</td>
+                        <td>{{ u.created_at[:10] }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </section>
+</div>
+{% endblock %}
